@@ -40,7 +40,7 @@ class Employee {
     }
 
     #validateName(name) {
-        if(name.trim().length < 3 || typeof name !== "string") {
+        if(typeof name !== "string" || name.trim().length < 3) {
             throw new Error("Error. Enter a valid name (3 or more characters).")
         }
     }
@@ -76,15 +76,15 @@ class Developer extends Employee {
     calculateTotalSalary() {
         switch(this.#level) {
             case 'Junior':
-                return this.baseSalary
-                break
+                return super.calculateTotalSalary()
+                
             case 'Pleno':
-                const plenoBonus = this.baseSalary / 100 * 15;
-                return this.baseSalary + plenoBonus
-                break
+                const plenoBonus = super.calculateTotalSalary() / 100 * 15;
+                return super.calculateTotalSalary() + plenoBonus
+                
             case 'Senior':
-                const seniorBonus = this.baseSalary / 100 * 30;
-                return this.baseSalary + seniorBonus
+                const seniorBonus = super.calculateTotalSalary() / 100 * 30;
+                return super.calculateTotalSalary() + seniorBonus
         }
     }
     #validateLevel(level) {
@@ -103,7 +103,7 @@ class Manager extends Employee {
     }
 
     calculateTotalSalary() {
-        return this.baseSalary + this.fixedBonus + (this.#team.length * 250)
+        return super.calculateTotalSalary() + this.fixedBonus + (this.#team.length * 250)
     }
 
     showSummary() {
@@ -111,7 +111,7 @@ class Manager extends Employee {
     }
 
     addMember(employee) {
-        if (employee instanceof Employee && employee.name !== this.name) {
+        if (employee instanceof Employee && employee !== this && !this.#team.includes(employee)) {
             this.#team.push(employee);
         }
     }
@@ -121,14 +121,3 @@ class Manager extends Employee {
 const tulio = new Developer('Tulio', 12345678911, 1000, 'Python', 'Junior');
 const ryan = new Developer("Ryan", 11111111111, 1500, 'JS', 'Senior');
 const souza = new Manager("Souza", 22222222222, 2000, 400);
-
-
-souza.addMember(tulio);
-souza.addMember(ryan);
-souza.addMember(souza);
-console.log(tulio.showSummary())
-console.log(ryan.showSummary())
-console.log(souza.showSummary())
-
-
-
